@@ -5,6 +5,9 @@ from sqlalchemy import pool
 
 from alembic import context
 from database import Base
+from models.chunks import Chunks
+import asyncio
+from sqlalchemy.ext.asyncio import async_engine_from_config
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
