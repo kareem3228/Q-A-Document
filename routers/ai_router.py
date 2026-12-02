@@ -9,5 +9,5 @@ router=APIRouter()
 
 @router.post("/doc_assistant/ai/gemini",status_code=200)
 async def get_assistance_endpoint(query:Airesponse,session:AsyncSession=Depends(get_db)):
-    return StreamingResponse(get_assistance_gemini(user_preference=query.query,session=session),media_type="text/plain")
+    return StreamingResponse(get_assistance_gemini(user_query=query.query,session=session),media_type="text/plain")
 
