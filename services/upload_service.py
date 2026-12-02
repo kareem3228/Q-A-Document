@@ -9,6 +9,7 @@ from models.chunks import Chunks
 from services.retrievals.bm25 import build_bm_25_index
 from services.retrievals import bm25
 from fastapi import HTTPException
+from sqlalchemy import delete
 async def upload_document(file:UploadFile,session:AsyncSession):
     contents = await file.read()
 
@@ -18,12 +19,13 @@ async def upload_document(file:UploadFile,session:AsyncSession):
     for page in pdf.pages:
         text += page.extract_text() or ""
     try:
+        await session.execute(delete(Chunks).where(Chunks.file_name==file_name))
         chunks=await process_one_doc(tokenizer=model.tokenizer,doc=text,chunk_size=100,overlap=20,file_name=file_name)
         for chunk in chunks:
             chunk=Chunks(file_name=chunk["file_name"],chunk_index=chunk["chunk_index"],text=chunk["text"],embedding=chunk["embedding"])
             session.add(chunk)
         await session.commit()
-        bm25.chunks_id,bm25.bm25_index =await build_bm_25_index(session=AsyncSession)
+        bm25.chunks_id,bm25.bm25_index =await build_bm_25_index(session=session)
 
     except ValueError as e:
         await session.rollback()
