@@ -6,8 +6,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from services.ai_interaction import get_interaction
 import traceback
 from tools.document_tool import retrieve_data
-async def get_assistance_gemini(user_preference:str,session:AsyncSession):
-    result=await get_interaction(user_preference=user_preference,model="gemini-3.5-flash-lite",fallback_model="gemini-3.1-flash-lite")
+async def get_assistance_gemini(user_query:str,session:AsyncSession):
+    result=await get_interaction(user_preference=user_query,model="gemini-3.5-flash-lite",fallback_model="gemini-3.1-flash-lite")
     if result is None:
         yield "AI service is currently unavailable. Please try again later."
         return
@@ -41,7 +41,7 @@ async def get_assistance_gemini(user_preference:str,session:AsyncSession):
                 formatted_result="\n\n".join(result)
                 print(formatted_result)
             except Exception:
-                yield "Sorry, I couldn't retrieve information from the library right now."
+                yield "Sorry, I couldn't retrieve information from the document right now."
                 
                 traceback.print_exc()
                 raise
