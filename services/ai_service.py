@@ -1,6 +1,5 @@
 from dotenv import load_dotenv
 import json
-from tools.document_tool import search_books
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from services.ai_interaction import get_interaction
@@ -39,7 +38,6 @@ async def get_assistance_gemini(user_query:str,session:AsyncSession):
             try:
                 result= await retrieve_data(query=arguments["query"],session=session)
                 formatted_result="\n\n".join(result)
-                print(formatted_result)
             except Exception:
                 yield "Sorry, I couldn't retrieve information from the document right now."
                 
