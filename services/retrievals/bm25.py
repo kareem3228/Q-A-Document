@@ -7,6 +7,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 async def build_bm_25_index(session:AsyncSession):
     result= await session.execute(select(Chunks))
     chunks=result.scalars().all()
+    if not chunks:
+        return [],None
     tokenized_chunks=[
         chunk.text.lower().split() for chunk in chunks
         ]
@@ -14,6 +16,9 @@ async def build_bm_25_index(session:AsyncSession):
     bm25_index=BM25Okapi(tokenized_chunks)
     return chunks_id,bm25_index
 def search_bm25(index:BM25Okapi,query:str,chunks_id:list[int],top_k:int):
+    if index is None:
+        raise ValueError("there are no docs found to retrieve data")
+
     tokenized_query=query.lower().split()
     scores= index.get_scores(tokenized_query)
     ranked_result=sorted(enumerate(scores),key=lambda x:x[1],reverse=True)
