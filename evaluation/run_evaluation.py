@@ -1,5 +1,5 @@
 from dotenv import load_dotenv
-from deepeval.models import LiteLLMModel
+from deepeval.models import GeminiModel
 from services.ai_service import get_assistance_gemini
 import os
 from database import asyncsessionlocal
@@ -11,9 +11,9 @@ from services.retrievals import bm25
 import argparse
 load_dotenv()
 import asyncio
-judge = LiteLLMModel(
-    model="groq/openai/gpt-oss-20b",
-    generation_kwargs={"num_retries": 5},
+judge = GeminiModel(
+    model="gemini-3.1-flash-lite",
+    api_key=os.getenv("GEMINI_API_KEY"),
 )
 
 DEFAULT_INPUT = Path(__file__).with_name("document_qa_golden_dataset.json")

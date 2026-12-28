@@ -1,15 +1,6 @@
 name: RAG Evaluation
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "services/**"
-      - "prompts/**"
-      - "tools/**"
-      - "config/**"
-      - "evaluation/**"
-      - ".github/workflows/rag-eval.yml"
   pull_request:
     paths:
       - "services/**"
@@ -42,7 +33,6 @@ jobs:
     env:
       DATABASE_URL: "postgresql+asyncpg://postgres:postgres123@localhost:5432/document_Q_&_A"
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }} 
       DEEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE: "180"
     steps:
       - name: Checkout code
