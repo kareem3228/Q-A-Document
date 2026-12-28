@@ -1,0 +1,516 @@
+{
+  "dataset_name": "Document Q&A Golden Dataset",
+  "version": 1,
+  "source_document": "Graduation_Project_Proposals  .pdf",
+  "case_count": 50,
+  "notes": "Reference answers and evidence are concise evaluation targets. Verify against the source before treating this as a locked golden set.",
+  "cases": [
+    {
+      "id": "docqa-001",
+      "question": "What are the three proposals, in order of preference?",
+      "answerable": true,
+      "source_pages": [
+        1
+      ],
+      "reference_answer": "Smart Lecture Box; AI Viva & Code Examiner; Multimodal AI Interview Coach.",
+      "expected_evidence": "Page 1 lists these three alternative proposals in that preference order."
+    },
+    {
+      "id": "docqa-002",
+      "question": "What problem is Smart Lecture Box primarily intended to solve?",
+      "answerable": true,
+      "source_pages": [
+        2
+      ],
+      "reference_answer": "It helps students capture lectures reliably and turn them into searchable study material, so they can find explanations and revise more easily.",
+      "expected_evidence": "Page 2 describes incomplete note-taking and the difficulty of finding an explanation in a long recording."
+    },
+    {
+      "id": "docqa-003",
+      "question": "Why does the proposal say a phone left on a desk is not enough to capture a lecture?",
+      "answerable": true,
+      "source_pages": [
+        2
+      ],
+      "reference_answer": "In a large hall it can capture echo, background noise, and a distant lecturer, while student questions may not be audible.",
+      "expected_evidence": "Page 2 lists the phone recording limitations in a large hall."
+    },
+    {
+      "id": "docqa-004",
+      "question": "How is the microphone array expected to improve lecture audio?",
+      "answerable": true,
+      "source_pages": [
+        2
+      ],
+      "reference_answer": "It can focus on the lecturer and suppress room noise; sound-direction estimation may help distinguish the lecturer from student questions.",
+      "expected_evidence": "Page 2 explains microphone-array focus/noise suppression and direction estimation."
+    },
+    {
+      "id": "docqa-005",
+      "question": "What happens to a lecture recording if the network drops during capture?",
+      "answerable": true,
+      "source_pages": [
+        2
+      ],
+      "reference_answer": "The audio is processed and stored on the device, so a network drop does not lose the lecture; it can be uploaded later.",
+      "expected_evidence": "Page 2 says audio is processed and stored on-device, and recordings are uploaded afterwards."
+    },
+    {
+      "id": "docqa-006",
+      "question": "What transcription model does the Smart Lecture Box proposal mention?",
+      "answerable": true,
+      "source_pages": [
+        2
+      ],
+      "reference_answer": "Whisper or a similar speech-recognition model that produces a timestamped transcript.",
+      "expected_evidence": "Page 2, Transcription section."
+    },
+    {
+      "id": "docqa-007",
+      "question": "What is the main transcription challenge identified for Smart Lecture Box?",
+      "answerable": true,
+      "source_pages": [
+        2
+      ],
+      "reference_answer": "Recognizing Egyptian Arabic mixed with English technical terms.",
+      "expected_evidence": "Page 2, Transcription section, names the language-mixing challenge."
+    },
+    {
+      "id": "docqa-008",
+      "question": "How can the team test transcription before the capture hardware is ready?",
+      "answerable": true,
+      "source_pages": [
+        2,
+        4
+      ],
+      "reference_answer": "They can upload existing or pre-recorded lectures and develop/evaluate the pipeline without the hardware or hall access.",
+      "expected_evidence": "Pages 2 and 4 describe uploaded existing recordings and the pre-recorded-lecture fallback."
+    },
+    {
+      "id": "docqa-009",
+      "question": "What study materials should Smart Lecture Box generate from a transcript?",
+      "answerable": true,
+      "source_pages": [
+        2
+      ],
+      "reference_answer": "Summaries, organized notes, key concepts, and practice quizzes.",
+      "expected_evidence": "Page 2, Study material section."
+    },
+    {
+      "id": "docqa-010",
+      "question": "How does Smart Lecture Box answer a student's lecture question?",
+      "answerable": true,
+      "source_pages": [
+        3
+      ],
+      "reference_answer": "It retrieves relevant transcript passages using RAG and answers with references and timestamps.",
+      "expected_evidence": "Page 3, Lecture question answering extension/core description."
+    },
+    {
+      "id": "docqa-011",
+      "question": "What should Smart Lecture Box do when the lecture does not contain the answer?",
+      "answerable": true,
+      "source_pages": [
+        3
+      ],
+      "reference_answer": "It should say the lecture does not contain the answer rather than inventing an explanation and attributing it to the professor.",
+      "expected_evidence": "Page 3 explicitly describes abstaining when the lecture lacks the answer."
+    },
+    {
+      "id": "docqa-012",
+      "question": "What does the student-question-capture extension try to do?",
+      "answerable": true,
+      "source_pages": [
+        3
+      ],
+      "reference_answer": "Detect questions from the hall, distinguish them by direction, tag them in the transcript, and link them to the related lecture section.",
+      "expected_evidence": "Page 3, Student-question capture extension."
+    },
+    {
+      "id": "docqa-013",
+      "question": "How is adaptive revision supposed to respond to repeated mistakes?",
+      "answerable": true,
+      "source_pages": [
+        3
+      ],
+      "reference_answer": "It links mistakes to topics, retrieves matching lecture material, generates more practice on those topics, and updates revision priorities as the student answers.",
+      "expected_evidence": "Page 3, Adaptive revision extension, including the repeated-normalization-mistakes example."
+    },
+    {
+      "id": "docqa-014",
+      "question": "What are the main planned measures for evaluating lecture transcription?",
+      "answerable": true,
+      "source_pages": [
+        3
+      ],
+      "reference_answer": "Compare transcription error rate using the array and on-device processing against a single microphone, and assess accuracy on Egyptian Arabic mixed with English terms.",
+      "expected_evidence": "Page 3, Testing and evaluation."
+    },
+    {
+      "id": "docqa-015",
+      "question": "Who is the AI Viva & Code Examiner built to assist, and who makes the final judgment?",
+      "answerable": true,
+      "source_pages": [
+        5
+      ],
+      "reference_answer": "It assists teaching assistants and instructors; the examiner retains the final judgment.",
+      "expected_evidence": "Page 5 overview says the tool is built for examiners and the final judgment stays with them."
+    },
+    {
+      "id": "docqa-016",
+      "question": "What language is supported in the first version of the AI Viva code analysis?",
+      "answerable": true,
+      "source_pages": [
+        5
+      ],
+      "reference_answer": "Python projects only.",
+      "expected_evidence": "Page 5, Code analysis section."
+    },
+    {
+      "id": "docqa-017",
+      "question": "How does the AI Viva project analyze Python code for question generation?",
+      "answerable": true,
+      "source_pages": [
+        5
+      ],
+      "reference_answer": "It uses Python's Abstract Syntax Tree to identify functions, classes, conditions, and complex logic so questions target the submitted implementation.",
+      "expected_evidence": "Page 5, Code analysis section."
+    },
+    {
+      "id": "docqa-018",
+      "question": "How does the similarity engine compare code submissions?",
+      "answerable": true,
+      "source_pages": [
+        5
+      ],
+      "reference_answer": "It compares syntax-tree structure rather than raw text, so renaming variables, changing formatting, or reordering functions may not hide similar logic.",
+      "expected_evidence": "Page 5, Structural similarity section."
+    },
+    {
+      "id": "docqa-019",
+      "question": "Does the proposal treat a high code-similarity result as proof of plagiarism?",
+      "answerable": true,
+      "source_pages": [
+        5
+      ],
+      "reference_answer": "No. Similarity is evidence for a human reviewer, not proof of copying; shared templates or standard algorithms can also explain matches.",
+      "expected_evidence": "Page 5, Structural similarity section."
+    },
+    {
+      "id": "docqa-020",
+      "question": "What kinds of questions can the AI Viva system generate from a student's code?",
+      "answerable": true,
+      "source_pages": [
+        5
+      ],
+      "reference_answer": "Questions about what a function does, why an approach was chosen, how components interact, and what happens if a condition changes; they range from basic logic to edge cases and alternatives.",
+      "expected_evidence": "Page 5, Question generation section."
+    },
+    {
+      "id": "docqa-021",
+      "question": "How does the first version conduct the AI Viva?",
+      "answerable": true,
+      "source_pages": [
+        5
+      ],
+      "reference_answer": "It uses speech-to-text for student answers and text-to-speech to ask questions aloud; it is voice-only, with no video analysis.",
+      "expected_evidence": "Page 5, Adaptive voice viva section."
+    },
+    {
+      "id": "docqa-022",
+      "question": "What does the viva do when a student's answer is vague or incomplete?",
+      "answerable": true,
+      "source_pages": [
+        5
+      ],
+      "reference_answer": "It asks follow-up questions.",
+      "expected_evidence": "Page 5, Adaptive voice viva section."
+    },
+    {
+      "id": "docqa-023",
+      "question": "What does the AI Viva answer evaluation assess?",
+      "answerable": true,
+      "source_pages": [
+        6
+      ],
+      "reference_answer": "Technical correctness, understanding of code execution, and reasoning about changes, considering all of the student's answers rather than only one response.",
+      "expected_evidence": "Page 6, Answer evaluation section."
+    },
+    {
+      "id": "docqa-024",
+      "question": "How may the AI Viva check claims about how a program behaves?",
+      "answerable": true,
+      "source_pages": [
+        6
+      ],
+      "reference_answer": "Where practical, it uses controlled code execution to check the claims.",
+      "expected_evidence": "Page 6, Answer evaluation section."
+    },
+    {
+      "id": "docqa-025",
+      "question": "What information should appear in the AI Viva examiner scorecard?",
+      "answerable": true,
+      "source_pages": [
+        6
+      ],
+      "reference_answer": "Category scores, strengths and weaknesses, incorrect or incomplete answers, similarity evidence when available, and references to relevant code and questions.",
+      "expected_evidence": "Page 6, Examiner scorecard section."
+    },
+    {
+      "id": "docqa-026",
+      "question": "What is the planned extension for supporting languages beyond Python?",
+      "answerable": true,
+      "source_pages": [
+        6
+      ],
+      "reference_answer": "Support for other languages through Tree-sitter.",
+      "expected_evidence": "Page 6, Extensions section."
+    },
+    {
+      "id": "docqa-027",
+      "question": "How will the AI Viva similarity engine be evaluated?",
+      "answerable": true,
+      "source_pages": [
+        6
+      ],
+      "reference_answer": "Use a test set containing deliberately disguised copies, such as renamed variables or reordered functions, and report precision, recall, and false flags on unrelated pairs.",
+      "expected_evidence": "Page 6, Testing and evaluation section."
+    },
+    {
+      "id": "docqa-028",
+      "question": "Why must submitted code be isolated in the AI Viva system?",
+      "answerable": true,
+      "source_pages": [
+        7
+      ],
+      "reference_answer": "Because submitted code is executed, it must be isolated from the server and from other students' data.",
+      "expected_evidence": "Page 7 says executed code must be isolated from the server and other students' data."
+    },
+    {
+      "id": "docqa-029",
+      "question": "What limitation does the proposal acknowledge about structural similarity?",
+      "answerable": true,
+      "source_pages": [
+        7
+      ],
+      "reference_answer": "It can catch some disguised copies but cannot reliably detect every form of plagiarism.",
+      "expected_evidence": "Page 7, Known limits."
+    },
+    {
+      "id": "docqa-030",
+      "question": "Who is the Multimodal AI Interview Coach designed for?",
+      "answerable": true,
+      "source_pages": [
+        8
+      ],
+      "reference_answer": "Students and graduates preparing for real interviews, especially software-engineering roles in the first version.",
+      "expected_evidence": "Page 8 overview and Core prototype sections."
+    },
+    {
+      "id": "docqa-031",
+      "question": "What does a candidate provide to personalize an interview in the Coach?",
+      "answerable": true,
+      "source_pages": [
+        8
+      ],
+      "reference_answer": "A CV and the job description for the position they want.",
+      "expected_evidence": "Page 8 overview and workflow."
+    },
+    {
+      "id": "docqa-032",
+      "question": "What is the Interview Coach's end-to-end workflow?",
+      "answerable": true,
+      "source_pages": [
+        8
+      ],
+      "reference_answer": "Upload a CV and job description, extract job requirements, generate a tailored interview, conduct it, evaluate answers, generate feedback, and practice weak areas.",
+      "expected_evidence": "Page 8, How the system works."
+    },
+    {
+      "id": "docqa-033",
+      "question": "Which source drives the interview questions, and how is the CV used?",
+      "answerable": true,
+      "source_pages": [
+        8
+      ],
+      "reference_answer": "The job description is the main source of requirements, and the CV personalizes the questions.",
+      "expected_evidence": "Page 8, Job-specific interview section."
+    },
+    {
+      "id": "docqa-034",
+      "question": "How does the adaptive voice interviewer respond to vague or incorrect answers?",
+      "answerable": true,
+      "source_pages": [
+        8
+      ],
+      "reference_answer": "It asks follow-up questions and adjusts difficulty based on what the candidate demonstrates.",
+      "expected_evidence": "Page 8, Adaptive voice interviewer section."
+    },
+    {
+      "id": "docqa-035",
+      "question": "What criteria does the Coach use to evaluate interview answers?",
+      "answerable": true,
+      "source_pages": [
+        8
+      ],
+      "reference_answer": "Relevance, technical correctness, reasoning, and use of examples, evaluated against criteria derived from the job requirements.",
+      "expected_evidence": "Page 8, Answer evaluation section."
+    },
+    {
+      "id": "docqa-036",
+      "question": "How is correctness checked in the Coach's coding assessment?",
+      "answerable": true,
+      "source_pages": [
+        8
+      ],
+      "reference_answer": "The candidate's solution runs against predefined test cases in an isolated environment to check correctness and edge cases.",
+      "expected_evidence": "Page 8, Coding assessment section."
+    },
+    {
+      "id": "docqa-037",
+      "question": "What should the Interview Coach feedback report include?",
+      "answerable": true,
+      "source_pages": [
+        8
+      ],
+      "reference_answer": "Evaluations against job requirements, technical strengths and gaps, coding results, and specific recommendations tied to the candidate's answers.",
+      "expected_evidence": "Page 8, Feedback report section."
+    },
+    {
+      "id": "docqa-038",
+      "question": "What does the progress-tracking extension look for across sessions?",
+      "answerable": true,
+      "source_pages": [
+        8,
+        9
+      ],
+      "reference_answer": "Recurring weaknesses, whether targeted exercises address them, and whether the candidate improves over time.",
+      "expected_evidence": "Pages 8–9, Progress tracking and improvement plan extension."
+    },
+    {
+      "id": "docqa-039",
+      "question": "Which speech-delivery measurements are proposed as an extension?",
+      "answerable": true,
+      "source_pages": [
+        9
+      ],
+      "reference_answer": "Speaking rate and pauses; filler-word counts are harder and would be treated as approximate unless measured with suitable transcription checked against hand-labeled recordings.",
+      "expected_evidence": "Page 9, Speech delivery extension."
+    },
+    {
+      "id": "docqa-040",
+      "question": "What webcam measurements may the Coach report, and what should it not infer from them?",
+      "answerable": true,
+      "source_pages": [
+        9
+      ],
+      "reference_answer": "Basic observations such as head pose and approximate gaze direction; it should not treat them as measures of confidence, honesty, or interview performance.",
+      "expected_evidence": "Page 9, Webcam analysis extension."
+    },
+    {
+      "id": "docqa-041",
+      "question": "What privacy safeguards does the Interview Coach proposal specify?",
+      "answerable": true,
+      "source_pages": [
+        9
+      ],
+      "reference_answer": "It calls for clear consent and access controls, limits camera and microphone use to an active session, and does not store video by default.",
+      "expected_evidence": "Page 9, Privacy section."
+    },
+    {
+      "id": "docqa-042",
+      "question": "What is the total itemized budget for building Smart Lecture Box?",
+      "answerable": false,
+      "source_pages": [
+        2,
+        3
+      ],
+      "reference_answer": null,
+      "expected_evidence": "No total or itemized budget is given. The proposal lists hardware and says final choices depend on testing, available resources, and result quality."
+    },
+    {
+      "id": "docqa-043",
+      "question": "On what calendar date will the Smart Lecture Box project finish?",
+      "answerable": false,
+      "source_pages": [
+        4
+      ],
+      "reference_answer": null,
+      "expected_evidence": "The work plan gives phases and focus areas but no calendar dates or duration."
+    },
+    {
+      "id": "docqa-044",
+      "question": "What exact enrollment count does the proposal provide for a specific course using AI Viva?",
+      "answerable": false,
+      "source_pages": [
+        5,
+        7
+      ],
+      "reference_answer": null,
+      "expected_evidence": "The proposal mentions courses with hundreds of students as general motivation, but gives no exact enrollment count for a specific course."
+    },
+    {
+      "id": "docqa-045",
+      "question": "Which exact Whisper model version will Smart Lecture Box use?",
+      "answerable": false,
+      "source_pages": [
+        2,
+        3
+      ],
+      "reference_answer": null,
+      "expected_evidence": "The proposal says Whisper or a similar model and leaves final model choice dependent on testing and resources; it does not specify a version."
+    },
+    {
+      "id": "docqa-046",
+      "question": "What is the manufacturer and model number of the microphone array?",
+      "answerable": false,
+      "source_pages": [
+        2,
+        3
+      ],
+      "reference_answer": null,
+      "expected_evidence": "The proposal specifies a microphone array connected to a Raspberry Pi or similar mini-computer, but no array manufacturer or model number."
+    },
+    {
+      "id": "docqa-047",
+      "question": "What exact maximum number of simultaneous viva sessions will the first version support?",
+      "answerable": false,
+      "source_pages": [
+        6,
+        7
+      ],
+      "reference_answer": null,
+      "expected_evidence": "The proposal says it will test a small number of simultaneous sessions and treats larger-scale deployment as future work; it gives no maximum count."
+    },
+    {
+      "id": "docqa-048",
+      "question": "What precision percentage did the AI Viva similarity engine achieve?",
+      "answerable": false,
+      "source_pages": [
+        6
+      ],
+      "reference_answer": null,
+      "expected_evidence": "Precision is listed as a metric to report during evaluation, but no measured precision result is provided."
+    },
+    {
+      "id": "docqa-049",
+      "question": "How many weeks are allocated to each phase of the Interview Coach work plan?",
+      "answerable": false,
+      "source_pages": [
+        10
+      ],
+      "reference_answer": null,
+      "expected_evidence": "The work plan lists phase names and focus areas but does not assign week counts or durations."
+    },
+    {
+      "id": "docqa-050",
+      "question": "What exact pass probability does the Interview Coach predict for a candidate?",
+      "answerable": true,
+      "source_pages": [
+        9
+      ],
+      "reference_answer": "It does not predict a candidate's pass probability; it provides coaching suggestions.",
+      "expected_evidence": "Page 9 says the system gives coaching suggestions and does not claim to predict whether a candidate will pass a real interview."
+    }
+  ]
+}
