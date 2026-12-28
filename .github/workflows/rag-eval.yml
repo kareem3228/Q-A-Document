@@ -42,7 +42,7 @@ jobs:
     env:
       DATABASE_URL: "postgresql+asyncpg://postgres:postgres123@localhost:5432/document_Q_&_A"
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-
+      EEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE: "180"
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
