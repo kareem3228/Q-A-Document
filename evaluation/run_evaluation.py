@@ -11,7 +11,10 @@ from services.retrievals import bm25
 import argparse
 load_dotenv()
 import asyncio
-judge = LiteLLMModel(model="groq/openai/gpt-oss-20b")
+judge = LiteLLMModel(
+    model="groq/openai/gpt-oss-20b",
+    generation_kwargs={"num_retries": 5},
+)
 
 DEFAULT_INPUT = Path(__file__).with_name("document_qa_golden_dataset.json")
 DEFAULT_OUTPUT = Path(__file__).with_name("test_run.jsonl")
