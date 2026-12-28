@@ -10,4 +10,5 @@ class Chunks(Base):
     chunk_index=Column(Integer,nullable=False)
     text=Column(Text,nullable=False)
     embedding=Column(Vector(384),nullable=False)
-    __table_args__=(UniqueConstraint("file_name","chunk_index"),)
+    page=Column(Integer,nullable=True)
+    __table_args__=(UniqueConstraint("file_name", "page", "chunk_index"),)

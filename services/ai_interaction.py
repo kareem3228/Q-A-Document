@@ -5,16 +5,16 @@ from google.genai import errors
 import httpx
 import asyncio
 from google.genai._gaos.lib.compat_errors import (APIConnectionError,NotFoundError,APITimeoutError)
-async def get_interaction(user_preference:str,fallback_model:str,model:str,previous_interaction_id:str|None=None):
+async def get_interaction(user_preference:str,promt:str,fallback_model:str,model:str,previous_interaction_id:str|None=None,tools:list|None=None):
     for attempt in range(3):
         try:
             interaction=await client.aio.interactions.create(
                 model=model,
-                system_instruction=DOCUMENT_DATA_RETRIEVAL_PROMPT,
+                system_instruction=promt,
                 previous_interaction_id=previous_interaction_id,
                 input=user_preference,
                 stream=True,
-                tools=[retrieve_data_tool]
+                tools=tools
             )
             
             return interaction,model
@@ -38,11 +38,11 @@ async def get_interaction(user_preference:str,fallback_model:str,model:str,previ
         try:
                     interaction=await client.aio.interactions.create(
                     model=fallback_model,
-                    system_instruction=DOCUMENT_DATA_RETRIEVAL_PROMPT,
+                    system_instruction=promt,
                     input=user_preference,
                     previous_interaction_id=previous_interaction_id,
                     stream=True,
-                    tools=[retrieve_data_tool]
+                    tools=tools
                 )
                     return interaction,fallback_model
         except (httpx.TimeoutException, APITimeoutError):

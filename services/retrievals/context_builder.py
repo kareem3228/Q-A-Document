@@ -7,7 +7,7 @@ def build_context(chunks:list[Chunks]):
         chunk_id: {chunk.id}
         file_name: {chunk.file_name}
         chunk_index: {chunk.chunk_index}
-
+        page: {chunk.page}
         [content]
         text: {chunk.text}
         """

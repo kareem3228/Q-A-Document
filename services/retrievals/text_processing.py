@@ -11,7 +11,7 @@ def clean_text(text:str):
     return text.strip()
 
 
-def chunk_text(text:str,tokenizer,chunk_size:int,overlap:int,file_name:str):
+def chunk_text(text:str,tokenizer,chunk_size:int,overlap:int,file_name:str,page:int):
     chunks=[]
     start=0
     tokens=tokenizer.encode(text, add_special_tokens=False)
@@ -24,7 +24,8 @@ def chunk_text(text:str,tokenizer,chunk_size:int,overlap:int,file_name:str):
         tokens_chunks=tokens[start:start+chunk_size]
         chunks.append({"text":tokenizer.decode(tokens_chunks),
                        "chunk_index":len(chunks),
-                       "file_name":file_name})
+                       "file_name":file_name,
+                       "page":page})
         if start + chunk_size >= len(tokens):
             break
         start+=chunk_size-overlap

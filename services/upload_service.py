@@ -15,17 +15,17 @@ async def upload_document(file:UploadFile,session:AsyncSession):
 
     pdf = PdfReader(BytesIO(contents))
     file_name=file.filename
+    await session.execute(delete(Chunks).where(Chunks.file_name==file_name))
     text = ""
-    for page in pdf.pages:
-        text += page.extract_text() or ""
     try:
-        await session.execute(delete(Chunks).where(Chunks.file_name==file_name))
-        chunks=await process_one_doc(tokenizer=model.tokenizer,doc=text,chunk_size=100,overlap=20,file_name=file_name)
-        for chunk in chunks:
-            chunk=Chunks(file_name=chunk["file_name"],chunk_index=chunk["chunk_index"],text=chunk["text"],embedding=chunk["embedding"])
-            session.add(chunk)
-        await session.commit()
-        bm25.chunks_id,bm25.bm25_index =await build_bm_25_index(session=session)
+        for page_number,page in enumerate(pdf.pages,start=1):
+            text = page.extract_text() or ""
+            chunks=await process_one_doc(tokenizer=model.tokenizer,doc=text,chunk_size=100,overlap=20,file_name=file_name,page=page_number)
+            for chunk in chunks:
+                chunk=Chunks(file_name=chunk["file_name"],chunk_index=chunk["chunk_index"],text=chunk["text"],embedding=chunk["embedding"],page=chunk["page"])
+                session.add(chunk)
+            await session.commit()
+            bm25.chunks_id,bm25.bm25_index =await build_bm_25_index(session=session)
 
     except ValueError as e:
         await session.rollback()
