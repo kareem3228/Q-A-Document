@@ -1,0 +1,86 @@
+name: RAG Evaluation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "services/**"
+      - "prompts/**"
+      - "tools/**"
+      - "config/**"
+      - "evaluation/**"
+      - ".github/workflows/rag-eval.yml"
+  pull_request:
+    paths:
+      - "services/**"
+      - "prompts/**"
+      - "tools/**"
+      - "config/**"
+      - "evaluation/**"
+      - ".github/workflows/rag-eval.yml"
+  workflow_dispatch:
+
+jobs:
+  rag-eval:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres123
+          POSTGRES_DB: "document_Q_&_A"
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: "postgresql+asyncpg://postgres:postgres123@localhost:5432/document_Q_&_A"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Enable pgvector extension
+        run: |
+          python -c "import psycopg2; c=psycopg2.connect('dbname=document_Q_&_A user=postgres password=postgres123 host=localhost port=5432'); c.autocommit=True; c.cursor().execute('CREATE EXTENSION IF NOT EXISTS vector;'); c.close()"
+
+      - name: Run database migrations
+        run: alembic upgrade head
+
+      - name: Seed test PDF into CI database
+        run: python -m evaluation.seed_ci_db
+
+      - name: Run 6-case smoke evaluation
+        run: |
+          mkdir -p evaluation/results
+          python -m evaluation.run_evaluation --id docqa-001,docqa-005,docqa-020,docqa-023,docqa-042,docqa-045 --output evaluation/results/ci_run.jsonl
+
+      - name: Calculate averages
+        run: python -m evaluation.run_avrages --input evaluation/results/ci_run.jsonl --output evaluation/results/ci_averages.json
+
+      - name: Check quality thresholds
+        run: python -m evaluation.check_threshold --averages evaluation/results/ci_averages.json
+
+      - name: Upload evaluation artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rag-eval-results
+          path: |
+            evaluation/results/ci_run.jsonl
+            evaluation/results/ci_averages.json
