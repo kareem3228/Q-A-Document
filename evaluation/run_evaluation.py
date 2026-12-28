@@ -68,10 +68,13 @@ async def main():
                         precesion_score=None
                         if case["reference_answer"] is not None:        
                             precesion_metric.measure(test)
-                            precesion_score=precesion_metric.score 
+                            precesion_score=precesion_metric.score
+                            await asyncio.sleep(15)
 
                         groundness_metric.measure(test)
+                        await asyncio.sleep(15)
                         relevance_metric.measure(test)
+                        await asyncio.sleep(15)
 
                         groundness_score=groundness_metric.score
                         relevance_score=relevance_metric.score
