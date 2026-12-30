@@ -1,0 +1,21 @@
+{
+  "answerable": {
+    "groundedness": {
+      "mean": 1.0,
+      "count": 42
+    },
+    "relevance": {
+      "mean": 0.941468253968254,
+      "count": 42
+    },
+    "precision": {
+      "mean": 0.8981481481481481,
+      "count": 42
+    }
+  },
+  "unanswerable": {
+    "count": 8,
+    "abstained_count": 8,
+    "abstention_rate": 1.0
+  }
+}
