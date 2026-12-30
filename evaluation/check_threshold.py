@@ -9,7 +9,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--averages", type=Path, default=DEFAULT_AVERAGES)
 parser.add_argument("--min-groundedness", type=float, default=0.85)
 parser.add_argument("--min-relevance", type=float, default=0.90)
-parser.add_argument("--min-precision", type=float, default=0.65)
+parser.add_argument("--min-precision", type=float, default=0.80)
 parser.add_argument("--min-abstention", type=float, default=0.85)
 args = parser.parse_args()
 

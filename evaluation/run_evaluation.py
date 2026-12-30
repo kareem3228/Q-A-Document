@@ -1,5 +1,6 @@
 from dotenv import load_dotenv
-from deepeval.models import GeminiModel
+load_dotenv()
+from deepeval.models import AnthropicModel
 from services.ai_service import get_assistance_gemini
 import os
 from database import asyncsessionlocal
@@ -9,11 +10,10 @@ from deepeval.metrics import FaithfulnessMetric,AnswerRelevancyMetric,Contextual
 from deepeval.test_case import LLMTestCase
 from services.retrievals import bm25
 import argparse
-load_dotenv()
 import asyncio
-judge = GeminiModel(
-    model="gemini-3.1-flash-lite",
-    api_key=os.getenv("GEMINI_API_KEY"),
+judge = AnthropicModel(
+    model="claude-haiku-5-5",
+    api_key=os.getenv("CLAUDE_API_KEY")
 )
 
 DEFAULT_INPUT = Path(__file__).with_name("document_qa_golden_dataset.json")
@@ -23,6 +23,7 @@ parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
 parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
 parser.add_argument("--limit",type=int,default=None)
 parser.add_argument("--id",type=str,default=None)
+parser.add_argument("--start",type=int,default=0)
 args = parser.parse_args()
 dataset_path=args.input
 output_path=args.output
@@ -34,7 +35,9 @@ if args.id:
      target_id=args.id.split(",")
      cases=[c for c in cases if c["id"] in target_id]
 elif args.limit:
-    cases = cases[:args.limit]
+    cases = cases[args.start:args.limit]
+elif args.start:
+     cases=cases[args.start:]
 case_score=[]
 
 async def main():
@@ -72,12 +75,12 @@ async def main():
                         if case["reference_answer"] is not None:        
                             await precesion_metric.a_measure(test)
                             precesion_score=precesion_metric.score
-                            await asyncio.sleep(15)
+                            await asyncio.sleep(2)
 
                         await groundness_metric.a_measure(test)
-                        await asyncio.sleep(15)
+                        await asyncio.sleep(2)
                         await relevance_metric.a_measure(test)
-                        await asyncio.sleep(15)
+                        await asyncio.sleep(2)
 
                         groundness_score=groundness_metric.score
                         relevance_score=relevance_metric.score
